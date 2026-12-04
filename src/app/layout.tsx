@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { plusJakarta } from "@/fonts";
 import "./globals.css";
-import Head from "next/head";
 
 export const metadata: Metadata = {
-  title: "Iwan Firmawan",
+  metadataBase: new URL("https://ifirmawan.github.io"),
+  title: "Iwan Firmawan — Full-stack Web Developer",
   description:
-    "Iwan firmawan | Full-stack Web Developer who lives in Purbalingga, Indonesia",
+    "Iwan Firmawan | Full-stack Web Developer based in Purbalingga, Indonesia. Enabling efficient and user-friendly web solutions.",
+  openGraph: {
+    title: "Iwan Firmawan — Full-stack Web Developer",
+    description:
+      "Full-stack Web Developer based in Purbalingga, Indonesia. Enabling efficient and user-friendly web solutions.",
+    url: "https://ifirmawan.github.io",
+    images: ["/images/avatar.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -16,8 +23,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plusJakarta.className}`}>
-        <main className="container mx-auto px-4">
+      <body className={`${plusJakarta.className} bg-cream text-ink antialiased`}>
+        <noscript>
+          <style>{`[data-fadein]{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
+        <main className="mx-auto w-full max-w-3xl px-6 md:px-8">
           {children}
         </main>
       </body>

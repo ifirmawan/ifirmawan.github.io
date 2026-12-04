@@ -1,9 +1,4 @@
-import { Plus_Jakarta_Sans, Ubuntu } from "next/font/google";
-
-export const ubuntu = Ubuntu({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 export const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

@@ -95,4 +95,5 @@ export const profile = {
   title: "Full-stack Web Developer from Purbalingga 🇮🇩",
   subtitle: "Enabling efficient and user-friendly web solutions",
   email: "mail@iwanfirmawan.my.id",
+  calendlyUrl: "https://calendly.com/iwanfirmawan/30min",
 };
