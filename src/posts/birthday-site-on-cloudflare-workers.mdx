@@ -1,0 +1,142 @@
+export const meta = {
+  title: "A birthday site on Cloudflare Workers",
+  date: "2026-12-06",
+  description:
+    "Deploying a tiny Next.js 16 app to Cloudflare Workers with the OpenNext adapter — what broke along the way, and what I learned about builds, worker names, secrets, and DNS.",
+};
+
+My son Kian turns four this month, and like any reasonably nerdy parent I
+built him a website: a [Next.js](https://nextjs.org) app with a Bluey theme,
+balloons everywhere, and a wishes wall that reads live from a Google Sheet
+where friends and family drop their messages. One prerendered page, one
+dynamic API route — tiny, but a real full-stack app.
+
+I didn't want a server for something this small, so I picked Cloudflare
+Workers. Here's how the deployment actually went, failures included.
+
+## The setup: OpenNext
+
+Next.js doesn't run on Workers out of the box, but Cloudflare maintains an
+official adapter: [@opennextjs/cloudflare](https://opennext.js/cloudflare).
+The happy path is genuinely quick — install the adapter and `wrangler`,
+add a `wrangler.jsonc`:
+
+```jsonc
+{
+  "name": "kian",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+}
+```
+
+plus a three-line `open-next.config.ts`, and `npm run build` produces a
+`.open-next/worker.js` bundle. Locally, `opennextjs-cloudflare preview` runs
+the whole thing in the real Workers runtime (workerd) — that caught issues
+before I ever deployed. Environment variables I already had in `.env` kept
+working in dev; for production I set the two Google Sheets values as secrets
+in the dashboard.
+
+So far, so smooth. Then I connected the repo, and CI found every weak spot.
+
+## Failure #1: deploy without a build
+
+Workers Builds cloned the repo, ran `npm run build` (plain `next build`),
+then `npx wrangler deploy`. Wrangler detects the OpenNext project and
+delegates to the adapter — which immediately failed:
+
+```
+ERROR Could not find compiled Open Next config, did you run the build command?
+```
+
+Of course it couldn't: `wrangler deploy` only deploys. The `.open-next/`
+bundle comes from `opennextjs-cloudflare build`, and nothing had run it.
+Workers Builds can't take its commands from `wrangler.jsonc` yet, so I made
+the build script self-sufficient:
+
+```json
+"build": "next build && opennextjs-cloudflare build --skipNextBuild"
+```
+
+That exposed a subtle one: the adapter, when it runs the Next build itself,
+sets `NEXT_PRIVATE_STANDALONE=true` under the hood. Splitting `next build`
+out of its hands meant the standalone output never got produced. The public
+equivalent is `output: "standalone"` in `next.config.ts` — one line, fixed.
+
+## Failure #2: a name is a promise
+
+My dashboard worker was named `kian`, but my config said `turning-four`.
+CI overrides the config name with the dashboard's, which sounds harmless —
+until deploy hit this:
+
+```
+Service binding 'WORKER_SELF_REFERENCE' references Worker 'turning-four'
+which was not found. [code: 10143]
+```
+
+The OpenNext adapter wires a service binding that references the worker
+*itself* (used for revalidation). A self-reference means the name in the
+config has to match reality exactly. One rename, two lines, green build.
+
+## Secrets that survive deploys
+
+A fun trap: `wrangler deploy` deletes variables and secrets that aren't in
+your config — including ones you set in the dashboard. Since I keep secrets
+out of the repo entirely, the fix is one line in `wrangler.jsonc`:
+
+```jsonc
+"keep_vars": true
+```
+
+Now dashboard-managed secrets survive every CI deploy.
+
+## Deployed, yet "down": a DNS ghost story
+
+The build went green, the site was live… and my browser insisted
+`kian.iwanfirmawan.my.id` didn't exist. The debugging ladder:
+
+1. `https://kian.iwwwan.workers.dev/` returned error **1042** — the
+   workers.dev *production* toggle was simply off in the dashboard. Flipped
+   it on: the site worked. Worker healthy, deployment healthy.
+2. The custom domain, though, still "didn't resolve". `dig` returned
+   perfect Cloudflare edge IPs from every resolver I asked. But curl —
+   using macOS's system resolver — said "could not resolve host".
+
+The site was live the entire time. My own machine's DNS cache was holding a
+stale *negative* answer from before the domain existed. One flush later:
+
+```sh
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+…and it loaded. Sometimes "my app is down" is really "my computer remembers
+an outage that never happened".
+
+## Lessons learned
+
+- **`wrangler deploy` never builds anything.** With OpenNext, the adapter
+  build must run first — I folded it into `npm run build` so every CI
+  system gets the same behavior for free.
+- **Self-referencing bindings make the worker name load-bearing.** The name
+  in `wrangler.jsonc`, the dashboard, and any service binding must agree,
+  or deploys fail with error 10143.
+- **Deploys can silently erase your secrets** unless you set `keep_vars`
+  (or pass `--keep-vars`). Know who owns each variable: config, CLI, or
+  dashboard.
+- **When you split the Next build away from the adapter, set
+  `output: "standalone"`** — that's the documented equivalent of the
+  adapter's private env plumbing.
+- **Debug DNS in layers.** Compare direct queries (`dig @1.1.1.1 host`)
+  against the system resolver (`curl`, `dscacheutil`). If direct queries
+  answer and the system resolver doesn't, your app is fine — flush your
+  cache and move on.
+- **Preview locally in the real runtime.** `opennextjs-cloudflare preview`
+  runs workerd, not a Node approximation — it caught problems before any
+  deploy did.
+
+The whole thing now deploys on every push to `main` via GitHub Actions, and
+the birthday site runs at
+[https://kian.iwanfirmawan.my.id](https://kian.iwanfirmawan.my.id). Total
+infrastructure cost: well within the Workers free tier — which feels right
+for a four-year-old's website. Wackadoo!

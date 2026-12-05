@@ -1,5 +1,8 @@
 import React from "react";
 
+import BirthdaySiteOnCloudflareWorkers, {
+  meta as birthdaySiteMeta,
+} from "./birthday-site-on-cloudflare-workers.mdx";
 import Hello, { meta as helloMeta } from "./hello-world.mdx";
 import type { PostMeta } from "./hello-world.mdx";
 
@@ -14,6 +17,11 @@ export const posts: Post[] = [
     slug: "hello-world",
     meta: helloMeta,
     Content: Hello,
+  },
+  {
+    slug: "birthday-site-on-cloudflare-workers",
+    meta: birthdaySiteMeta,
+    Content: BirthdaySiteOnCloudflareWorkers,
   },
 ].sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 
