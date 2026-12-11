@@ -18,6 +18,7 @@ export interface Testimonial {
   name: string;
   role: string;
   tint: TestimonialTint;
+  link?: string;
 }
 
 export const about: { paragraphs: string[] } = {
@@ -80,28 +81,73 @@ export const services: Service[] = [
   },
 ];
 
-// TODO: replace with real testimonials
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Iwan transformed our complex requirements into an elegant, intuitive platform. His ability to understand both the technical and the human side of a problem made all the difference.",
-    name: "Placeholder Name",
-    role: "Programme Manager",
+      "I highly recommend Iwan Firmawan as a talented Full-stack Developer. He has strong technical expertise in React.js, Django, and modern web development, consistently delivering clean, scalable, and reliable solutions. Beyond his technical skills, Iwan is collaborative, proactive, and dependable. He's someone who takes ownership of his work and is always a pleasure to work with. I believe he will be a valuable asset to any engineering team.",
+    name: "Muhammad Fatih Darmawan",
+    role: "Digital Marketer & AI Search Strategist",
+    tint: "rose",
+    link: "https://www.linkedin.com/in/masfatihdrmwn/",
+  },
+  {
+    quote:
+      "Iwan is great leader. Friendly and good attitude. I work with \"Ramnite\" team with iwan. He is skilled programmer, genius thinking, and he have a lot experience. I think Iwan is best soldier on that company.",
+    name: "Iqbal Ahdagita Elbadra",
+    role: "Full-Stack Engineer & AI Developer",
+    tint: "amber",
+    link: "https://www.linkedin.com/in/iqbal-ahdagita/",
+  },
+  {
+    quote:
+      "Untuk analisa dan pemecahan masalah terhadap suatu kasus, bisa langsung ke iwan :D",
+    name: "Dian Mukti Wibowo",
+    role: "Software Engineer",
+    tint: "sky",
+    link: "https://www.linkedin.com/in/dian-mukti-wibowo-83094a179/",
+  },
+  {
+    quote:
+      "He is an extraordinary partner, very detailed, work oriented, smart, young and great programmer.",
+    name: "Sarin Sinaga",
+    role: "Procurement & Supply Chain Specialist",
+    tint: "rose",
+    link: "https://www.linkedin.com/in/sarin-sinaga-391b36a1/",
+  },
+  {
+    quote:
+      "You've really grown into the Eswatini tech leadership role. You give the team clear guidance while staying open to questions and brainstorming, which creates a collaborative dynamic that works well.",
+    name: "Lotte",
+    role: "Eswatini Project Lead, Akvo",
     tint: "amber",
   },
   {
     quote:
-      "Working with Iwan was an absolute pleasure. He communicates clearly, iterates quickly, and delivers work that is both beautiful and reliable.",
-    name: "Placeholder Name",
-    role: "Product Lead",
+      "Iwan knows his stuff technically and always hits his deadlines without missing a beat. He's super reliable when it comes to tackling complex code.",
+    name: "Egor",
+    role: "Designer/Front End Dev, Akvo",
     tint: "sky",
   },
   {
     quote:
-      "Iwan's attention to detail and commitment to quality shine through in everything he builds. Highly recommended for any web project.",
-    name: "Placeholder Name",
-    role: "Founder",
+      "Iwan has a solid command of both front-end and back-end development, from interfaces and APIs to databases and the wider architecture. His work requires few fixes after release, and he is always ready to provide reliable solutions.",
+    name: "Eric",
+    role: "Project Manager, Akvo",
     tint: "rose",
+  },
+  {
+    quote:
+      "He is very responsible, motivated, and proactively takes steps. Even when we are not on the same project, I can see how he manages problems and bugs on the project channel. That is very great.",
+    name: "Galih",
+    role: "Software Engineer, Akvo",
+    tint: "amber",
+  },
+  {
+    quote:
+      "What I particularly appreciated is how Iwan made his work easier for others to verify, giving record counts, explaining what needed checking, and providing before-and-after evidence. As a non-technical project manager, this lets me verify deliverables with confidence.",
+    name: "Ima",
+    role: "Project Manager, Akvo",
+    tint: "sky",
   },
 ];
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { plusJakarta } from "@/fonts";
+import Header from "@/components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({
         <noscript>
           <style>{`[data-fadein]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
+        <Header />
         <main className="mx-auto w-full max-w-3xl px-6 md:px-8">
           {children}
         </main>

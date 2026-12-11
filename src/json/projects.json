@@ -1,5 +1,35 @@
 [
   {
+    "id": 20261203,
+    "name": "AIMS (Akvo MIS)",
+    "url": "https://github.com/akvo/akvo-mis",
+    "is_private": false
+  },
+  {
+    "id": 20261101,
+    "name": "ODK External Validation App",
+    "url": "https://github.com/akvo/african-bamboo-odk-external-validations",
+    "is_private": false
+  },
+  {
+    "id": 20260901,
+    "name": "Eswatini Drought Map Hub",
+    "url": "https://github.com/akvo/eswatini-droughtmap-hub",
+    "is_private": false
+  },
+  {
+    "id": 20260801,
+    "name": "IWSIMS (Fiji)",
+    "url": "https://github.com/akvo/iwsims",
+    "is_private": false
+  },
+  {
+    "id": 20260601,
+    "name": "African Bamboo Dashboard",
+    "url": "https://github.com/akvo/african-bamboo-dashboard",
+    "is_private": false
+  },
+  {
     "id": "20240801",
     "name": "Power Awareness Tool",
     "url": "https://github.com/akvo/partos-pat",

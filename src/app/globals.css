@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Full-bleed sections (100vw) must not add a horizontal scrollbar.
+   Only on body: putting overflow-x on html turns it into a scroll
+   container, which breaks framer-motion whileInView observers. */
+body {
+  overflow-x: hidden;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
