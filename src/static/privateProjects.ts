@@ -14,6 +14,11 @@ export interface Screenshot {
   alt: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
 export interface PrivateProject {
   slug: string;
   name: string;
@@ -22,6 +27,8 @@ export interface PrivateProject {
   description: string[];
   partners: string[];
   stack: string[];
+  links: ProjectLink[];
+  galleryColumns?: 1 | 2;
   screenshots: Screenshot[];
 }
 
@@ -30,29 +37,76 @@ export const privateProjects: PrivateProject[] = [
     slug: "paman",
     name: "PAMAN Mobile App",
     period: "2022",
-    summary: "TODO: one line describing what PAMAN is and who it is for.",
+    summary:
+      "A mobile app for storing digital medical records and syncing them with partner hospitals across multiple countries.",
     description: [
-      "TODO: what the project is, your role on it, and what you built.",
-      "TODO: optional second paragraph on impact, scale, or notable technical work.",
+      "I worked as a developer on PAMAN, a cross-platform app for iOS and Android. Users could keep their medical history in one place, with cloud storage and synchronization with partner hospitals.",
+      "The mobile app used Flutter, and the Laravel backend was set up for container-based deployment. After a brief initial release, development continued internally.",
     ],
-    partners: ["TODO: partner or client name"],
-    stack: ["TODO: e.g. React Native", "Django"],
+    partners: ["Dr. Cosmos Octavianus Mangunsong, SpM(K)"],
+    stack: ["Flutter", "Laravel", "Containerized cloud deployment"],
+    links: [
+      {
+        label: "Client profile",
+        href: "https://jec.co.id/id/doctor/dr-cosmos-octavianus-mangunsong-spmk",
+      },
+      {
+        label: "Mobile repository",
+        href: "https://github.com/kakadigi/paman-mobile-apps",
+      },
+      {
+        label: "Backend repository",
+        href: "https://github.com/kakadigi/paman-backend",
+      },
+    ],
+    galleryColumns: 2,
     screenshots: [
-      // { src: "/projects/paman/home.png", alt: "PAMAN home screen" },
+      {
+        src: "/projects/paman/medical-tourism.jpg",
+        alt: "PAMAN medical tourism screen showing hospital partners in Switzerland",
+      },
+      {
+        src: "/projects/paman/billing.jpg",
+        alt: "PAMAN hospital billing screen with payment statuses",
+      },
     ],
   },
   {
     slug: "wbs-bakti",
     name: "WBS BAKTI",
     period: "2023",
-    summary: "TODO: one line describing what WBS BAKTI is and who it is for.",
+    summary:
+      "BAKTI Komdigi’s public whistleblowing platform helps people submit complaints and track their progress.",
     description: [
-      "TODO: what the project is, your role on it, and what you built.",
+      "As an Associate Developer at Reksa Karya, I helped build a three-step reporting flow. People register, submit a complaint through an online form, and track how it is handled.",
+      "The frontend used Next.js for the reporting flow, and the FastAPI backend handled complaint processing and data.",
     ],
-    partners: ["TODO: partner or client name"],
-    stack: ["TODO: tech used"],
+    partners: ["BAKTI Komdigi", "Reksa Karya"],
+    stack: ["Next.js", "FastAPI"],
+    links: [
+      {
+        label: "BAKTI Komdigi",
+        href: "https://www.instagram.com/bakti.komdigi",
+      },
+      { label: "Reksa Karya", href: "https://reksa.co.id/tentang/" },
+      {
+        label: "Frontend source",
+        href: "https://gitlab.com/wbs-bakti/wbs-front-end/-/blob/main/package.json",
+      },
+      {
+        label: "Backend source",
+        href: "https://gitlab.com/wbs-bakti/wbs-back-end/-/tree/development/backend",
+      },
+    ],
     screenshots: [
-      // { src: "/projects/wbs-bakti/dashboard.png", alt: "WBS BAKTI dashboard" },
+      {
+        src: "/projects/wbs-bakti/report-form.jpg",
+        alt: "WBS BAKTI public complaint submission form",
+      },
+      {
+        src: "/projects/wbs-bakti/landing-page.jpg",
+        alt: "WBS BAKTI landing page explaining the three reporting steps",
+      },
     ],
   },
 ];

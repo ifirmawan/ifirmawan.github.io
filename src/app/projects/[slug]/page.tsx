@@ -32,10 +32,10 @@ const ProjectDetail = ({ params }: Params) => {
     <FadeIn>
       <article className="py-16 md:py-20">
         <Link
-          href="/#projects"
+          href={project.slug === "paman" ? "/projects/" : "/#projects"}
           className="text-sm text-zinc-500 transition-colors hover:text-ink"
         >
-          ← All projects
+          ← {project.slug === "paman" ? "Other projects" : "Featured projects"}
         </Link>
 
         <header className="mt-8">
@@ -88,9 +88,33 @@ const ProjectDetail = ({ params }: Params) => {
           </div>
         )}
 
+        {project.links.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-sm font-semibold text-ink">Links</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {project.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-600 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-ink"
+                  >
+                    {link.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mt-10">
           {project.screenshots.length > 0 ? (
-            <div className="grid gap-6">
+            <div
+              className={`grid gap-6 ${
+                project.galleryColumns === 2 ? "sm:grid-cols-2" : ""
+              }`}
+            >
               {project.screenshots.map((shot) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

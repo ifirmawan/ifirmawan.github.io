@@ -24,14 +24,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plusJakarta.className} bg-cream text-ink antialiased`}>
+      <body className={`${plusJakarta.className} flex min-h-screen flex-col bg-cream text-ink antialiased`}>
         <noscript>
           <style>{`[data-fadein]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
-        <Header />
-        <main className="mx-auto w-full max-w-3xl px-6 md:px-8">
-          {children}
-        </main>
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-zinc-200">
+          <Header />
+          <main className="min-w-0 flex-1 px-5 sm:px-6 md:px-8">
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );

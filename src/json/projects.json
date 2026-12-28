@@ -2,64 +2,75 @@
   {
     "id": 20261203,
     "name": "AIMS (Akvo MIS)",
+    "description": "A management information system for tracking development programs.",
     "url": "https://github.com/akvo/akvo-mis",
     "is_private": false
   },
   {
     "id": 20261101,
     "name": "ODK External Validation App",
+    "description": "Validates field survey submissions against external data.",
     "url": "https://github.com/akvo/african-bamboo-odk-external-validations",
     "is_private": false
   },
   {
     "id": 20260901,
     "name": "Eswatini Drought Map Hub",
+    "description": "Maps drought indicators to support monitoring in Eswatini.",
     "url": "https://github.com/akvo/eswatini-droughtmap-hub",
     "is_private": false
   },
   {
     "id": 20260801,
     "name": "IWSIMS (Fiji)",
+    "description": "Organizes water sector information for Fiji.",
     "url": "https://github.com/akvo/iwsims",
     "is_private": false
   },
   {
     "id": 20260601,
     "name": "African Bamboo Dashboard",
+    "description": "Visualizes monitoring data for the African Bamboo project.",
     "url": "https://github.com/akvo/african-bamboo-dashboard",
     "is_private": false
   },
   {
     "id": "20240801",
     "name": "Power Awareness Tool",
+    "description": "Helps teams explore power dynamics in development partnerships.",
     "url": "https://github.com/akvo/partos-pat",
     "is_private": false
   },
   {
     "id": 202306,
     "name": "RTMIS",
+    "description": "Tracks monitoring data in real time.",
     "url": "https://github.com/akvo/rtmis",
     "is_private": false
   },
   {
     "id": 202406,
     "name": "Akvo Charts",
+    "description": "Turns data into interactive charts for reporting.",
     "url": "https://github.com/akvo/akvo-charts",
     "is_private": false
   },
   {
     "id": 202205,
     "name": "PAMAN Mobile App",
+    "description": "Stores digital medical records and syncs them with partner hospitals.",
     "is_private": true
   },
   {
     "id": 202310,
     "name": "WBS BAKTI",
+    "description": "Lets the public submit complaints and track their progress.",
     "is_private": true
   },
   {
     "id": 202104,
     "name": "Akvo RSR",
+    "description": "Tracks and reports progress on international development projects.",
     "url": "https://github.com/akvo/akvo-rsr",
     "is_private": false
   }
